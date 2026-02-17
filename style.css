@@ -1,0 +1,173 @@
+:root {
+    --bg-color: #ffe6f2; /* Light pink background */
+    --primary-color: #ff4d94; /* Hot pink */
+    --secondary-color: #ff99cc; /* Soft pink */
+    --text-color: #5c0a30; /* Dark pink/maroon for text */
+    --white: #ffffff;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Fredoka One', cursive;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    padding: 20px;
+    text-align: center;
+}
+
+.page {
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease;
+}
+
+.hidden {
+    display: none;
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+.photo-frame {
+    width: 250px;
+    height: 250px;
+    border: 8px solid var(--white);
+    border-radius: 50%; /* Circle */
+    overflow: hidden;
+    margin: 0 auto 30px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    animation: float 3s ease-in-out infinite;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.main-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 3rem;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 0px var(--white);
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy */
+    box-shadow: 0 6px 0 rgba(0,0,0,0.1);
+    min-width: 150px;
+}
+
+.btn.yes {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn.no {
+    background-color: var(--white);
+    color: var(--primary-color);
+    border: 3px solid var(--primary-color);
+}
+
+.btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 10px 0 rgba(0,0,0,0.1);
+}
+
+.btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 rgba(0,0,0,0.1);
+}
+
+/* Celebration Page Styles */
+.celebration-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    margin-bottom: 40px;
+    animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.gallery-item {
+    background: var(--white);
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transform: rotate(var(--rotation));
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:nth-child(odd) { --rotation: -3deg; }
+.gallery-item:nth-child(even) { --rotation: 3deg; }
+
+.gallery-item:hover {
+    transform: scale(1.05) rotate(0deg);
+    z-index: 10;
+}
+
+.gallery-item img {
+    width: 100%;
+    border-radius: 5px;
+    display: block;
+}
+
+.gallery-item.large {
+    grid-column: 1 / -1;
+    max-width: 400px;
+    margin: 20px auto;
+    transform: rotate(0deg);
+}
+
+.love-note {
+    font-size: 1.5rem;
+    margin-top: 30px;
+    color: var(--primary-color);
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    80% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+/* Confetti (Optional, can add later) */
+
+@media (max-width: 600px) {
+    .main-title { font-size: 2rem; }
+    .btn { padding: 12px 30px; font-size: 1.2rem; }
+    .celebration-title { font-size: 2rem; }
+}
